@@ -228,6 +228,24 @@ section.tint-amber{background:linear-gradient(180deg,transparent,color-mix(in sr
 .pcard a.repo:hover{text-decoration:underline}
 
 /* writing */
+/* CoreOps */
+.featured.core{margin-top:26px;background:linear-gradient(135deg,var(--amber),var(--rose),var(--indigo));box-shadow:0 40px 80px -50px color-mix(in srgb,var(--rose) 80%,transparent)}
+.core h4{font-family:var(--display);font-size:1.1rem;margin:22px 0 6px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.num{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--nc) 12%,transparent)}
+.num b{display:block;font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.1;color:var(--nc)}
+.num span{font-family:var(--display);font-size:.85rem;color:var(--muted)}
+.phases{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px}
+.phase{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--bg);font-size:.94rem}
+.phase .pn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.8rem;border:2px solid var(--line);color:var(--muted)}
+.phase .ps{font-family:var(--display);font-weight:600;font-size:.8rem;color:var(--muted)}
+.phase.done .pn{background:var(--teal);border-color:var(--teal);color:#fff}
+.phase.done .ps{color:var(--teal)}
+.phase.now{background:var(--amber-soft)}
+.phase.now .pn{border-color:var(--amber);color:var(--amber);animation:ping-amber 2s infinite}
+.phase.now .ps{color:var(--amber)}
+@keyframes ping-amber{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.private{font-family:var(--display);font-size:.9rem;color:var(--muted);margin-top:16px}
 .posts{margin-top:40px;display:grid;gap:16px}
 .post-link{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-decoration:none;align-items:center;transition:transform .25s,box-shadow .25s}
 .post-link:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px color-mix(in srgb,var(--indigo) 80%,transparent);color:inherit}
@@ -428,6 +446,41 @@ body.reading .article{display:block}
           <div class="route rej"><b><i>↺</i>Reject and retry</b><span>Any check fails. The agent gets feedback on what failed and up to two more tries.</span></div>
           <div class="route uns"><b><i>?</i>Unsure</b><span>Evidence is missing. Final, because retrying can’t create missing data.</span></div>
           <p style="font-size:.93rem;color:var(--muted);margin:6px 0 0">Every verdict goes into an audit log that replays exactly, and raw log text can never be the only proof.</p>
+        </div>
+      </div></article>
+
+      <article class="featured core reveal" aria-labelledby="core-title"><div class="featured-in">
+        <div>
+          <span class="tag">Phases 0 and 1 done, Phase 2 in progress</span>
+          <h3 id="core-title">CoreOps</h3>
+          <p>An end-to-end AI operations platform for an e-commerce company: a tested data warehouse, a secure role-based API, dashboards, a chatbot and AI agents with a verifier that checks every answer against the data.</p>
+          <p>It models one mid-size e-commerce company using the real Olist dataset, about 100,000 orders from 2016 to 2018, and covers the work a company actually runs on: sales reporting, delivery performance, customer satisfaction, support triage, forecasting and management reporting.</p>
+          <h4>The most interesting problem so far</h4>
+          <p>The end of the dataset looks like a sales collapse: 6,512 orders in August 2018, then 16 in September. It isn’t falling demand. Reviews stop on 31 August and the slowest deliveries vanish in the final weeks, so orders that hadn’t finished yet simply weren’t exported.</p>
+          <p>I flag those rows instead of deleting them, and only count delivery and review outcomes for orders at least 49 days old, the point by which 99% would have arrived. Without that cut-off the late-delivery rate reads 6.85% instead of 7.07%, so the business would look better than it is.</p>
+          <h4>How it’s built</h4>
+          <p>With Claude Code, under a phase-gated review process I designed. I approve a written plan before any code is written, then verify each phase myself, with clean-clone runs, my own database queries and CI checks, before anything is merged.</p>
+          <ul class="stack"><li>PostgreSQL</li><li>dbt</li><li>FastAPI</li><li>pgvector</li><li>LangGraph</li><li>Anthropic API</li><li>Next.js</li><li>Power BI</li><li>Azure</li><li>GitHub Actions</li></ul>
+          <p class="private">The code is private for now. The link will go here once it’s public.</p>
+        </div>
+        <div>
+          <div class="nums">
+            <div class="num" style="--nc:var(--teal)"><b>1,550,922</b><span>raw rows loaded, 0 rejected</span></div>
+            <div class="num" style="--nc:var(--indigo)"><b>151 / 151</b><span>dbt data and unit tests passing</span></div>
+            <div class="num" style="--nc:var(--rose)"><b>8 / 8</b><span>reconciliation checks passing</span></div>
+            <div class="num" style="--nc:var(--amber)"><b>4</b><span>least-privilege database roles</span></div>
+          </div>
+          <ul class="phases" aria-label="Build progress">
+            <li class="phase done"><span class="pn">0</span>Scaffold and CI<span class="ps">Done</span></li>
+            <li class="phase done"><span class="pn">1</span>Data platform<span class="ps">Done</span></li>
+            <li class="phase now"><span class="pn">2</span>Secure API and role-based access<span class="ps">In progress</span></li>
+            <li class="phase"><span class="pn">3</span>Dashboards<span class="ps">Planned</span></li>
+            <li class="phase"><span class="pn">4</span>Chatbot with text-to-SQL and RAG<span class="ps">Planned</span></li>
+            <li class="phase"><span class="pn">5</span>Agents and a verifier<span class="ps">Planned</span></li>
+            <li class="phase"><span class="pn">6</span>Power BI report<span class="ps">Planned</span></li>
+            <li class="phase"><span class="pn">7</span>Azure deployment<span class="ps">Planned</span></li>
+            <li class="phase"><span class="pn">8</span>FilingsIQ: SEC filings intelligence<span class="ps">Planned</span></li>
+          </ul>
         </div>
       </div></article>
 
