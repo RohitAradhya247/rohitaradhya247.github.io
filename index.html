@@ -51,8 +51,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-0.
 /* header */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
-.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--indigo));display:grid;place-items:center;color:#fff;font-style:normal;font-size:.85rem}
+.logo{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--indigo));display:grid;place-items:center;color:#fff;font-style:normal;font-size:.85rem}
 nav.links{display:flex;gap:clamp(10px,2vw,22px);font-family:var(--display);font-size:.95rem}
 nav.links a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:999px;transition:background .2s,color .2s}
 nav.links a:hover{color:var(--ink);background:var(--indigo-soft)}
@@ -125,7 +125,7 @@ nav.links a.active{color:var(--indigo);background:var(--indigo-soft)}
 @keyframes pop{50%{transform:scale(1.15)}}
 .verdict small{color:var(--panel-muted);font-size:.85rem}
 
-/* brand wordmark */
+/* wordmark */
 .wordmark{font-family:var(--display);font-weight:800;font-size:clamp(4.6rem,15vw,11rem);line-height:.9;letter-spacing:-0.055em;margin-top:18px;display:flex;align-items:flex-end;gap:.1em}
 .wordmark .wm{padding-bottom:.04em;background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 30%,var(--indigo) 58%,var(--teal) 85%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s ease-in-out infinite alternate}
 .seal{flex:none;width:.36em;height:.36em;margin-bottom:.16em;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--indigo));display:grid;place-items:center;box-shadow:0 14px 30px -12px var(--indigo);color:#fff;letter-spacing:0;line-height:1;transform:scale(0) rotate(-90deg);animation:seal .7s cubic-bezier(.3,1.6,.5,1) 3.9s forwards}
@@ -141,8 +141,8 @@ nav.links a.active{color:var(--indigo);background:var(--indigo-soft)}
 .pillar h3{font-size:1.45rem;margin-bottom:8px}
 .pillar p{margin:0;color:var(--muted)}
 .pillar .proof{margin-top:16px;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,transparent);border-radius:12px;padding:8px 12px;display:inline-block}
-.brandline{margin-top:clamp(40px,6vw,64px);text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,2.8rem);letter-spacing:-0.02em;line-height:1.15}
-.brandline span{background:linear-gradient(90deg,var(--teal),var(--indigo),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{margin-top:clamp(40px,6vw,64px);text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,2.8rem);letter-spacing:-0.02em;line-height:1.15}
+.tagline span{background:linear-gradient(90deg,var(--teal),var(--indigo),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* stats strip */
 .hero .wrap.stats-wrap{display:block}
@@ -245,7 +245,9 @@ section.tint-amber{background:linear-gradient(180deg,transparent,color-mix(in sr
 .phase.now .pn{border-color:var(--amber);color:var(--amber);animation:ping-amber 2s infinite}
 .phase.now .ps{color:var(--amber)}
 @keyframes ping-amber{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
-.private{font-family:var(--display);font-size:.9rem;color:var(--muted);margin-top:16px}
+.shots{margin:18px 0 0;display:grid;gap:12px}
+.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.shots figcaption{font-family:var(--display);font-size:.85rem;color:var(--muted)}
 .posts{margin-top:40px;display:grid;gap:16px}
 .post-link{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-decoration:none;align-items:center;transition:transform .25s,box-shadow .25s}
 .post-link:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px color-mix(in srgb,var(--indigo) 80%,transparent);color:inherit}
@@ -321,7 +323,7 @@ body.reading .article{display:block}
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><i aria-hidden="true">✓</i>Rohit</a>
+    <a class="logo" href="#top"><i aria-hidden="true">✓</i>Rohit</a>
     <nav class="links" id="nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#values">Values</a>
@@ -402,7 +404,7 @@ body.reading .article{display:block}
         <div class="pillar reveal" style="--pc:var(--indigo);--pc2:var(--teal)"><div class="pi" aria-hidden="true">⚙</div><h3>Built for production</h3><p>I learned engineering on live systems, where things break at the worst time. I test before I ship and trace problems to their root cause.</p><span class="proof">15 months at Accenture</span></div>
         <div class="pillar reveal" style="--pc:var(--rose);--pc2:var(--amber)"><div class="pi" aria-hidden="true">?</div><h3>Honest about limits</h3><p>I’d rather say “not sure” than guess. When a result isn’t in yet, or a model fails, I say so and show where.</p><span class="proof">Abstention in VisionPilot</span></div>
       </div>
-      <p class="brandline reveal">Rohit. <span>AI you can check.</span></p>
+      <p class="tagline reveal">Rohit. <span>AI you can check.</span></p>
     </div>
   </section>
 
@@ -451,36 +453,52 @@ body.reading .article{display:block}
 
       <article class="featured core reveal" aria-labelledby="core-title"><div class="featured-in">
         <div>
-          <span class="tag">Phases 0 and 1 done, Phase 2 in progress</span>
+          <span class="tag">Phases 0 to 4.5 done, agents next</span>
           <h3 id="core-title">CoreOps</h3>
-          <p>An end-to-end AI operations platform for an e-commerce company: a tested data warehouse, a secure role-based API, dashboards, a chatbot and AI agents with a verifier that checks every answer against the data.</p>
-          <p>It models one mid-size e-commerce company using the real Olist dataset, about 100,000 orders from 2016 to 2018, and covers the work a company actually runs on: sales reporting, delivery performance, customer satisfaction, support triage, forecasting and management reporting.</p>
-          <h4>The most interesting problem so far</h4>
-          <p>The end of the dataset looks like a sales collapse: 6,512 orders in August 2018, then 16 in September. It isn’t falling demand. Reviews stop on 31 August and the slowest deliveries vanish in the final weeks, so orders that hadn’t finished yet simply weren’t exported.</p>
-          <p>I flag those rows instead of deleting them, and only count delivery and review outcomes for orders at least 49 days old, the point by which 99% would have arrived. Without that cut-off the late-delivery rate reads 6.85% instead of 7.07%, so the business would look better than it is.</p>
-          <h4>How it’s built</h4>
-          <p>With Claude Code, under a phase-gated review process I designed. I approve a written plan before any code is written, then verify each phase myself, with clean-clone runs, my own database queries and CI checks, before anything is merged.</p>
-          <ul class="stack"><li>PostgreSQL</li><li>dbt</li><li>FastAPI</li><li>pgvector</li><li>LangGraph</li><li>Anthropic API</li><li>Next.js</li><li>Power BI</li><li>Azure</li><li>GitHub Actions</li></ul>
-          <p class="private">The code is private for now. The link will go here once it’s public.</p>
+          <p>An AI operations platform for an e-commerce company, built on 1.55 million rows of real Olist data.</p>
+          <h4>What’s done</h4>
+          <ul class="checks">
+            <li>A tested dbt data warehouse</li>
+            <li>A secure FastAPI service with four least-privilege roles and an append-only audit log</li>
+            <li>Role-based Next.js dashboards, with an Overview page and a Brazil state map</li>
+            <li>An LLM chatbot that uses text-to-SQL and RAG and cites its sources</li>
+          </ul>
+          <h4>The most interesting problem</h4>
+          <p>The end of the dataset looks like a sales collapse: 6,512 orders in August 2018, then 16 in September. It isn’t falling demand. The last months of the data are incomplete, because orders that hadn’t finished yet weren’t exported.</p>
+          <p>So I set a 49-day maturity rule, and only count delivery and review outcomes for orders at least 49 days old. That corrected the late delivery rate from 6.85% to 7.07%.</p>
+          <h4>Keeping the chatbot safe and cheap</h4>
+          <p>Each role’s chatbot queries go through its own read-only database login, so no prompt can widen what a user sees.</p>
+          <p>I evaluated the chatbot on 68 questions, including a held-out set. I compared three Claude models and chose Sonnet. It got the same accuracy as Opus at 43% of the cost, under 1 cent per question.</p>
+          <h4>How I built it</h4>
+          <p>With Claude Code, in reviewed phases. I approved every plan before any code was written, and I checked each phase myself before merging. It has 900+ automated tests and six required CI checks.</p>
+          <h4>Next</h4>
+          <p>AI agents that draft work for a person to approve, with a verifier that checks every figure. After that I plan to add a Power BI report, deploy it on Azure and build FilingsIQ, for SEC filings.</p>
+          <ul class="stack"><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>pgvector</li><li>dbt</li><li>FastAPI</li><li>Next.js</li><li>TypeScript</li><li>Claude API</li><li>Docker</li><li>GitHub Actions</li><li>Playwright</li></ul>
+          <p style="margin-top:18px"><a class="repo" href="https://github.com/RohitAradhya247/coreops" target="_blank" rel="noopener">View the code on GitHub</a></p>
         </div>
         <div>
           <div class="nums">
-            <div class="num" style="--nc:var(--teal)"><b>1,550,922</b><span>raw rows loaded, 0 rejected</span></div>
-            <div class="num" style="--nc:var(--indigo)"><b>151 / 151</b><span>dbt data and unit tests passing</span></div>
-            <div class="num" style="--nc:var(--rose)"><b>8 / 8</b><span>reconciliation checks passing</span></div>
-            <div class="num" style="--nc:var(--amber)"><b>4</b><span>least-privilege database roles</span></div>
+            <div class="num" style="--nc:var(--teal)"><b>1.55M</b><span>rows of real Olist data</span></div>
+            <div class="num" style="--nc:var(--indigo)"><b>900+</b><span>automated tests</span></div>
+            <div class="num" style="--nc:var(--rose)"><b>6</b><span>required CI checks</span></div>
+            <div class="num" style="--nc:var(--amber)"><b>4</b><span>least-privilege roles</span></div>
+            <div class="num" style="--nc:var(--sky)"><b>8 / 8</b><span>reconciliation checks passing</span></div>
+            <div class="num" style="--nc:var(--teal)"><b>68</b><span>chatbot eval questions</span></div>
           </div>
           <ul class="phases" aria-label="Build progress">
             <li class="phase done"><span class="pn">0</span>Scaffold and CI<span class="ps">Done</span></li>
             <li class="phase done"><span class="pn">1</span>Data platform<span class="ps">Done</span></li>
-            <li class="phase now"><span class="pn">2</span>Secure API and role-based access<span class="ps">In progress</span></li>
-            <li class="phase"><span class="pn">3</span>Dashboards<span class="ps">Planned</span></li>
-            <li class="phase"><span class="pn">4</span>Chatbot with text-to-SQL and RAG<span class="ps">Planned</span></li>
-            <li class="phase"><span class="pn">5</span>Agents and a verifier<span class="ps">Planned</span></li>
-            <li class="phase"><span class="pn">6</span>Power BI report<span class="ps">Planned</span></li>
-            <li class="phase"><span class="pn">7</span>Azure deployment<span class="ps">Planned</span></li>
-            <li class="phase"><span class="pn">8</span>FilingsIQ: SEC filings intelligence<span class="ps">Planned</span></li>
+            <li class="phase done"><span class="pn">2</span>Secure API and role-based access<span class="ps">Done</span></li>
+            <li class="phase done"><span class="pn">3</span>Dashboards<span class="ps">Done</span></li>
+            <li class="phase done"><span class="pn">4</span>Chatbot with text-to-SQL and RAG<span class="ps">Done</span></li>
+            <li class="phase done"><span class="pn" style="font-size:.68rem">4.5</span>Design refresh (dark mode, Overview page, Brazil map, Cmd+K)<span class="ps">Done</span></li>
+            <li class="phase now"><span class="pn">5</span>Agents and a verifier<span class="ps">Next</span></li>
           </ul>
+          <figure class="shots">
+            <a href="images/coreops-overview.jpg" target="_blank" rel="noopener"><img src="images/coreops-overview.jpg" width="960" height="990" loading="lazy" decoding="async" alt="The top of the CoreOps Overview dashboard in dark mode. It shows cards for gross merchandise value, orders, average order value, late deliveries and average review score over the last 90 days, each compared with the 90 days before."></a>
+            <a href="images/coreops-ask.jpg" target="_blank" rel="noopener"><img src="images/coreops-ask.jpg" width="960" height="857" loading="lazy" decoding="async" alt="The Ask CoreOps chatbot page in dark mode, with example questions, a box for typing a question and a list of recent questions marked answered or refused."></a>
+            <figcaption>Data: Olist Brazilian E-Commerce Public Dataset, CC BY-NC-SA 4.0.</figcaption>
+          </figure>
         </div>
       </div></article>
 
